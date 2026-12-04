@@ -1,0 +1,158 @@
+{
+  "profiles": [
+    {
+      "id": "patient_01_healthy",
+      "name": "Sarah Miller (Healthy Baseline)",
+      "description": "32-year-old active female with normal fasting glucose, blood pressure, and renal markers.",
+      "disease": "diabetes",
+      "data": {
+        "pregnancies": 1,
+        "glucose": 88,
+        "blood_pressure": 72,
+        "skin_thickness": 20,
+        "insulin": 55,
+        "bmi": 21.8,
+        "diabetes_pedigree": 0.22,
+        "age": 32
+      },
+      "expected_risk": "Low"
+    },
+    {
+      "id": "patient_02_prediabetic",
+      "name": "Robert Johnson (Moderate Risk - Pre-diabetic)",
+      "description": "54-year-old male with elevated BMI, borderline impaired fasting glucose, and elevated systolic pressure.",
+      "disease": "diabetes",
+      "data": {
+        "pregnancies": 0,
+        "glucose": 138,
+        "blood_pressure": 88,
+        "skin_thickness": 34,
+        "insulin": 145,
+        "bmi": 32.4,
+        "diabetes_pedigree": 0.58,
+        "age": 54
+      },
+      "expected_risk": "Moderate"
+    },
+    {
+      "id": "patient_03_high_risk_diabetes",
+      "name": "Eleanor Davis (High Risk - Metabolic Syndrome)",
+      "description": "61-year-old female with severe hyperglycemia, obesity, and strong family pedigree.",
+      "disease": "diabetes",
+      "data": {
+        "pregnancies": 4,
+        "glucose": 182,
+        "blood_pressure": 96,
+        "skin_thickness": 42,
+        "insulin": 260,
+        "bmi": 38.6,
+        "diabetes_pedigree": 1.15,
+        "age": 61
+      },
+      "expected_risk": "High"
+    },
+    {
+      "id": "patient_04_cardio_healthy",
+      "name": "James Wilson (Cardiovascular - Normal)",
+      "description": "42-year-old male marathon runner with low resting BP and excellent peak exercise tolerance.",
+      "disease": "cardiovascular",
+      "data": {
+        "age": 42,
+        "sex": 1,
+        "cp": 0,
+        "trestbps": 115,
+        "chol": 178,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 172,
+        "exang": 0,
+        "oldpeak": 0.2,
+        "slope": 2,
+        "ca": 0,
+        "thal": 2
+      },
+      "expected_risk": "Low"
+    },
+    {
+      "id": "patient_05_cardio_high_risk",
+      "name": "Arthur Pendelton (Cardiovascular - Severe Ischemia)",
+      "description": "67-year-old male presenting with exercise angina, significant ST depression, and hypercholesterolemia.",
+      "disease": "cardiovascular",
+      "data": {
+        "age": 67,
+        "sex": 1,
+        "cp": 3,
+        "trestbps": 160,
+        "chol": 295,
+        "fbs": 1,
+        "restecg": 2,
+        "thalach": 108,
+        "exang": 1,
+        "oldpeak": 3.4,
+        "slope": 1,
+        "ca": 2,
+        "thal": 3
+      },
+      "expected_risk": "High"
+    },
+    {
+      "id": "patient_06_ckd_normal",
+      "name": "Linda Gomez (Renal - Healthy)",
+      "description": "36-year-old female with normal eGFR, low blood urea, and zero albuminuria.",
+      "disease": "kidney",
+      "data": {
+        "age": 36,
+        "bp": 70,
+        "sg": 1.025,
+        "al": 0,
+        "su": 0,
+        "bgr": 92,
+        "bu": 18,
+        "sc": 0.8,
+        "sod": 141,
+        "pot": 4.2,
+        "hemo": 14.8,
+        "pcv": 44,
+        "wc": 6800,
+        "rc": 5.1,
+        "htn": 0,
+        "dm": 0,
+        "cad": 0,
+        "appet": 0,
+        "pe": 0,
+        "ane": 0
+      },
+      "expected_risk": "Low"
+    },
+    {
+      "id": "patient_07_ckd_advanced",
+      "name": "Harold Zhang (Renal - Chronic Kidney Disease Stage 3b)",
+      "description": "59-year-old male with significant proteinuria, elevated serum creatinine, hypertension, and anemia.",
+      "disease": "kidney",
+      "data": {
+        "age": 59,
+        "bp": 95,
+        "sg": 1.010,
+        "al": 3,
+        "su": 1,
+        "bgr": 165,
+        "bu": 78,
+        "sc": 3.6,
+        "sod": 131,
+        "pot": 5.4,
+        "hemo": 9.2,
+        "pcv": 28,
+        "wc": 10200,
+        "rc": 3.4,
+        "htn": 1,
+        "dm": 1,
+        "cad": 1,
+        "appet": 1,
+        "pe": 1,
+        "ane": 1
+      },
+      "expected_risk": "High"
+    }
+  ]
+}
+

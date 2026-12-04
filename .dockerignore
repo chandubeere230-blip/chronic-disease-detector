@@ -1,0 +1,27 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+catboost_info/
+
+# Local model/matplotlib caches (created dynamically inside container)
+.cache/
+
+# Thesis, research papers, figures, and document generation scripts
+*.docx
+*.pdf
+reports/
+thesis_text_*.py
+build_complete_thesis_docx.py
+create_*.py
+generate_*.py
+update_*.py
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

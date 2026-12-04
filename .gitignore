@@ -1,0 +1,29 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local model, matplotlib, and Hugging Face caches
+.cache/
+catboost_info/
+
+# Generated reports, thesis documents, and temporary scripts
+*.docx
+*.pdf
+reports/
+thesis_text_*.py
+build_complete_thesis_docx.py
+create_*.py
+generate_*.py
+update_*.py
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
