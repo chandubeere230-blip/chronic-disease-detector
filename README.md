@@ -1,6 +1,7 @@
 # Explainable Hybrid Machine Learning Framework for Early Prediction of Chronic Disease Risk
 
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/downloads/release/python-3100/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://streamlit.io)
 [![Explainable AI](https://img.shields.io/badge/XAI-SHAP%20%2B%20LIME-orange.svg)](https://github.com/slundberg/shap)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-TabPFN-yellow)](https://huggingface.co)
@@ -32,9 +33,13 @@ An interpretable clinical decision-support system designed for early risk estima
 ## 🏗️ Project Architecture
 
 ```
-c:\Chronic_Disease_Detector\
+Chronic_Disease_Detector/
 ├── app.py                         # Interactive Streamlit clinical dashboard
 ├── config.py                      # Clinical reference ranges, thresholds, paths
+├── Dockerfile                     # Container image definition (Python 3.10-slim)
+├── docker-compose.yml             # Multi-environment container orchestration
+├── .dockerignore                  # Excludes local caches & non-runtime files
+├── .gitignore                     # Git ignore rules
 ├── requirements.txt               # Python 3.10 dependencies
 ├── README.md                      # Documentation
 │
@@ -72,21 +77,60 @@ c:\Chronic_Disease_Detector\
 
 ## 🚀 Quick Start Guide
 
-### 1. Activate Virtual Environment
+### Option A: Run with Docker (Recommended — Any Environment)
+
+Running with Docker ensures identical behavior across Windows, macOS, Linux, and cloud VMs without local Python or OS policy conflicts.
+
+#### 1. Using Docker Compose
+```bash
+git clone https://github.com/chandubeere230-blip/chronic-disease-detector.git
+cd chronic-disease-detector
+docker compose up -d --build
+```
+Open your browser at **http://localhost:8501**.
+
+To stop or view logs:
+```bash
+docker compose logs -f
+docker compose down
+```
+
+#### 2. Using Docker CLI Directly
+```bash
+docker build -t chronic-disease-detector:latest .
+docker run -d --name chronic_disease_detector -p 8501:8501 --restart unless-stopped chronic-disease-detector:latest
+```
+*(If a container with the same name already exists, remove it first with `docker rm -f chronic_disease_detector`.)*
+
+#### 3. Move Image to Another Machine (Offline / Portable Transfer)
+```bash
+# Export image to a portable archive
+docker save -o chronic_disease_detector.tar chronic-disease-detector:latest
+
+# Load and run on another machine with Docker installed
+docker load -i chronic_disease_detector.tar
+docker run -d -p 8501:8501 chronic-disease-detector:latest
+```
+
+---
+
+### Option B: Run Locally with Python
+
+#### 1. Activate Virtual Environment
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 2. Retrain or Evaluate Models (Optional)
+#### 2. Retrain or Evaluate Models (Optional)
 ```powershell
 python -m src.models.train_and_evaluate
 ```
 
-### 3. Launch the Streamlit Clinical Web Dashboard
+#### 3. Launch the Streamlit Clinical Web Dashboard
 ```powershell
-streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
-Open your browser at `http://localhost:8501`.
+Open your browser at **http://localhost:8501**.
 
 ---
 
